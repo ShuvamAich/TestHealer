@@ -1,0 +1,5 @@
+{
+  "product-variants.get": [
+    {"path":"/admin/product-variants","title":"GET lists variants","expected":{"status":200,"media":"application/json","json":{"variants":"array","count":"number","offset":"number","limit":"number"}}}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "profile.get": [
+    {"path":"/.well-known/ucp","title":"GET returns the resource response","expected":{"status":200,"media":"application/json","json":{"ucp":"object"}}}
+  ],
+  "mcp.get": [
+    {"path":"/ucp/mcp","title":"GET against the POST-only MCP route","expected":{"status":405,"media":"text/plain"}}
+  ],
+  "mcp.post": [
+    {"path":"/ucp/mcp","title":"POST with an MCP tools/list request","expected":{"status":200,"media":"application/json","json":{"jsonrpc":"string","id":"number","result":"object"}},"body":{"jsonrpc":"2.0","id":1,"method":"tools/list"}}
+  ],
+  "discovery.get": [
+    {"path":"/ucp/v1","title":"GET returns advertised UCP operations","expected":{"status":200,"media":"application/json","json":{"ucp":"object","profile":"string","mcp":"string","operations":"array"}}}
+  ],
+  "discovery.post": [
+    {"path":"/ucp/v1","title":"POST with an MCP tools/list request","expected":{"status":200,"media":"application/json","json":{"jsonrpc":"string","id":"number","result":"object"}},"body":{"jsonrpc":"2.0","id":1,"method":"tools/list"}}
+  ]
+}

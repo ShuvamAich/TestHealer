@@ -1,0 +1,5 @@
+{
+  "modules.get": [
+    {"path":"/admin/modules","title":"GET lists modules","expected":{"status":200,"media":"application/json","json":{"modules":"array"}}}
+  ]
+}

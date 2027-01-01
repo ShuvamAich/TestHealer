@@ -1,0 +1,6 @@
+{
+  "collections.get": [
+    {"path":"/store/collections","title":"GET lists collections","expected":{"status":200,"media":"application/json","json":{"collections":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/store/collections/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ]
+}

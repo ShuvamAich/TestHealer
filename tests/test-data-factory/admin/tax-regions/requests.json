@@ -1,0 +1,13 @@
+{
+  "tax-regions.get": [
+    {"path":"/admin/tax-regions","title":"GET lists tax regions","expected":{"status":200,"media":"application/json","json":{"tax_regions":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/tax-regions/:id","title":"GET with configured route parameters","expected":{"status":200,"media":"application/json","json":{}}}
+  ],
+  "tax-regions.post": [
+    {"path":"/admin/tax-regions","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/tax-regions/:id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "tax-regions.delete": [
+    {"path":"/admin/tax-regions/:id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean"}}}
+  ]
+}

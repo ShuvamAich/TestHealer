@@ -1,0 +1,5 @@
+{
+  "health.get": [
+    {"path":"/health","title":"GET returns the Medusa health response","expected":{"status":200,"media":"text/html","text":"OK"}}
+  ]
+}

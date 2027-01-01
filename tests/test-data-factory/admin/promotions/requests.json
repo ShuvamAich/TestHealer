@@ -1,0 +1,29 @@
+{
+  "promotions.get": [
+    {"path":"/admin/promotions","title":"GET lists promotions","expected":{"status":200,"media":"application/json","json":{"promotions":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/promotions/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}},
+    {"path":"/admin/promotions/:id/:rule_type","title":"GET with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "promotions.post": [
+    {"path":"/admin/promotions","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/promotions/:id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "promotions.delete": [
+    {"path":"/admin/promotions/:id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean"}}}
+  ],
+  "buy-rules-batch.post": [
+    {"path":"/admin/promotions/:id/buy-rules/batch","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "rules-batch.post": [
+    {"path":"/admin/promotions/:id/rules/batch","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "target-rules-batch.post": [
+    {"path":"/admin/promotions/:id/target-rules/batch","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "rule-attribute-options.get": [
+    {"path":"/admin/promotions/rule-attribute-options/:rule_type","title":"GET with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "rule-value-options.get": [
+    {"path":"/admin/promotions/rule-value-options/:rule_type/:rule_attribute_id","title":"GET with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ]
+}

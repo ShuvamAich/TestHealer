@@ -1,0 +1,25 @@
+{
+  "columns.get": [
+    {"path":"/admin/views/:entity/columns","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "configurations.get": [
+    {"path":"/admin/views/:entity/configurations","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}},
+    {"path":"/admin/views/:entity/configurations/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "configurations.post": [
+    {"path":"/admin/views/:entity/configurations","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}},
+    {"path":"/admin/views/:entity/configurations/:id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "configurations.delete": [
+    {"path":"/admin/views/:entity/configurations/:id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "configurations-active.get": [
+    {"path":"/admin/views/:entity/configurations/active","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "configurations-active.post": [
+    {"path":"/admin/views/:entity/configurations/active","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "entities.get": [
+    {"path":"/admin/views/entities","title":"GET with the required resource unavailable","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ]
+}

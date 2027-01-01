@@ -1,0 +1,21 @@
+{
+  "name": "testhealer-automation",
+  "private": true,
+  "packageManager": "pnpm@10.11.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api-endpoints",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^22.20.8",
+    "@types/pg": "8.23.1",
+    "ajv": "8.21.0",
+    "pg": "8.23.1",
+    "typescript": "6.0.3"
+  }
+}

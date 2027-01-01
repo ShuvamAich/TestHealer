@@ -1,0 +1,5 @@
+{
+  "title": "Endpoint Product {{uniqueId}}",
+  "options": [{ "title": "Size", "values": ["One"] }],
+  "variants": [{ "title": "One", "options": { "Size": "One" }, "prices": [{ "currency_code": "eur", "amount": 10 }] }]
+}

@@ -1,0 +1,18 @@
+{
+  "invites.get": [
+    {"path":"/admin/invites","title":"GET lists invites","expected":{"status":200,"media":"application/json","json":{"invites":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/invites/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "invites.post": [
+    {"path":"/admin/invites","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "invites.delete": [
+    {"path":"/admin/invites/:id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean"}}}
+  ],
+  "resend.post": [
+    {"path":"/admin/invites/:id/resend","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "accept.post": [
+    {"path":"/admin/invites/accept","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ]
+}

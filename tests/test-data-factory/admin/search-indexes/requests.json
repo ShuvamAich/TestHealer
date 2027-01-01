@@ -1,0 +1,11 @@
+{
+  "search-indexes.get": [
+    {"path":"/admin/search-indexes","title":"GET lists search indexes","expected":{"status":200,"media":"application/json","json":{"search_indexes":"array","enabled":"boolean"}}}
+  ],
+  "search-indexes.delete": [
+    {"path":"/admin/search-indexes/:id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "reindex.post": [
+    {"path":"/admin/search-indexes/:id/reindex","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ]
+}

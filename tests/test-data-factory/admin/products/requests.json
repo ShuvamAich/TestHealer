@@ -1,0 +1,70 @@
+{
+  "products.get": [
+    {"path":"/admin/products","title":"GET lists products","expected":{"status":200,"media":"application/json","json":{"products":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/products/:id","title":"GET with configured route parameters","expected":{"status":200,"media":"application/json","json":{"product":"object"}}}
+  ],
+  "products.post": [
+    {"path":"/admin/products","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/products/:id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "products.delete": [
+    {"path":"/admin/products/:id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean"}}}
+  ],
+  "images-variants-batch.post": [
+    {"path":"/admin/products/:id/images/:image_id/variants/batch","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{"added":"array","removed":"array"}}}
+  ],
+  "options.get": [
+    {"path":"/admin/products/:id/options","title":"GET lists product options","expected":{"status":200,"media":"application/json","json":{"product_options":"array","count":"number","offset":"number","limit":"number"}}}
+  ],
+  "options-batch.post": [
+    {"path":"/admin/products/:id/options/batch","title":"POST with valid request data","expected":{"status":200,"media":"application/json","json":{"product":"object"}},"body":{"add":[{"title":"Material","values":["Cotton"]}]},"fixture":"product-with-variant"}
+  ],
+  "variants.get": [
+    {"path":"/admin/products/:id/variants","title":"GET lists variants","expected":{"status":200,"media":"application/json","json":{"variants":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/products/:id/variants/:variant_id","title":"GET with configured route parameters","expected":{"status":200,"media":"application/json","json":{"variant":"object"}}}
+  ],
+  "variants.post": [
+    {"path":"/admin/products/:id/variants","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/products/:id/variants/:variant_id","title":"POST with valid request data","expected":{"status":200,"media":"application/json","json":{"product":"object"}},"body":{"title":"Updated endpoint variant"},"fixture":"product-with-variant"}
+  ],
+  "variants.delete": [
+    {"path":"/admin/products/:id/variants/:variant_id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean","parent":"object"}},"fixture":"product-with-variant"}
+  ],
+  "variants-images.get": [
+    {"path":"/admin/products/:id/variants/:variant_id/images","title":"GET lists images","expected":{"status":200,"media":"application/json","json":{"images":"array","count":"number","offset":"number","limit":"number"}}}
+  ],
+  "variants-images-batch.post": [
+    {"path":"/admin/products/:id/variants/:variant_id/images/batch","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{"added":"array","removed":"array"}}}
+  ],
+  "variants-inventory-items.post": [
+    {"path":"/admin/products/:id/variants/:variant_id/inventory-items","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/products/:id/variants/:variant_id/inventory-items/:inventory_item_id","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "variants-inventory-items.delete": [
+    {"path":"/admin/products/:id/variants/:variant_id/inventory-items/:inventory_item_id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"object","object":"string","deleted":"boolean"}}}
+  ],
+  "variants-batch.post": [
+    {"path":"/admin/products/:id/variants/batch","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{"created":"array","updated":"array","deleted":"object"}}}
+  ],
+  "variants-inventory-items-batch.post": [
+    {"path":"/admin/products/:id/variants/inventory-items/batch","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{"created":"array","updated":"array","deleted":"array"}}}
+  ],
+  "batch.post": [
+    {"path":"/admin/products/batch","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{"created":"array","updated":"array","deleted":"object"}}}
+  ],
+  "export.post": [
+    {"path":"/admin/products/export","title":"POST accepts the request for asynchronous processing","expected":{"status":202,"media":"application/json","json":{"transaction_id":"string"}}}
+  ],
+  "import.post": [
+    {"path":"/admin/products/import","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "import-confirm.post": [
+    {"path":"/admin/products/import/:transaction_id/confirm","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "imports.post": [
+    {"path":"/admin/products/imports","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "imports-confirm.post": [
+    {"path":"/admin/products/imports/:transaction_id/confirm","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ]
+}

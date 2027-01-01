@@ -1,0 +1,5 @@
+{
+  "feature-flags.get": [
+    {"path":"/admin/feature-flags","title":"GET returns the resource response","expected":{"status":200,"media":"application/json","json":{"feature_flags":"object"}}}
+  ]
+}

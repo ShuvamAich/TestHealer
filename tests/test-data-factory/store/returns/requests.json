@@ -1,0 +1,5 @@
+{
+  "returns.post": [
+    {"path":"/store/returns","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ]
+}

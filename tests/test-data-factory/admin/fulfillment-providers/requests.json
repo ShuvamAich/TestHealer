@@ -1,0 +1,8 @@
+{
+  "fulfillment-providers.get": [
+    {"path":"/admin/fulfillment-providers","title":"GET lists fulfillment providers","expected":{"status":200,"media":"application/json","json":{"fulfillment_providers":"array","count":"number","offset":"number","limit":"number"}}}
+  ],
+  "options.get": [
+    {"path":"/admin/fulfillment-providers/:id/options","title":"GET lists fulfillment options","expected":{"status":200,"media":"application/json","json":{"fulfillment_options":"array","count":"number","limit":"number","offset":"number"}}}
+  ]
+}

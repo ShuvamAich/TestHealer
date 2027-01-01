@@ -1,0 +1,46 @@
+{
+  "exchanges.get": [
+    {"path":"/admin/exchanges","title":"GET lists exchanges","expected":{"status":200,"media":"application/json","json":{"exchanges":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/exchanges/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "exchanges.post": [
+    {"path":"/admin/exchanges","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "cancel.post": [
+    {"path":"/admin/exchanges/:id/cancel","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "inbound-items.post": [
+    {"path":"/admin/exchanges/:id/inbound/items","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/exchanges/:id/inbound/items/:action_id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "inbound-items.delete": [
+    {"path":"/admin/exchanges/:id/inbound/items/:action_id","title":"DELETE with a missing exchange ID","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "inbound-shipping-method.post": [
+    {"path":"/admin/exchanges/:id/inbound/shipping-method","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/exchanges/:id/inbound/shipping-method/:action_id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "inbound-shipping-method.delete": [
+    {"path":"/admin/exchanges/:id/inbound/shipping-method/:action_id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "outbound-items.post": [
+    {"path":"/admin/exchanges/:id/outbound/items","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/exchanges/:id/outbound/items/:action_id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "outbound-items.delete": [
+    {"path":"/admin/exchanges/:id/outbound/items/:action_id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "outbound-shipping-method.post": [
+    {"path":"/admin/exchanges/:id/outbound/shipping-method","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/exchanges/:id/outbound/shipping-method/:action_id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "outbound-shipping-method.delete": [
+    {"path":"/admin/exchanges/:id/outbound/shipping-method/:action_id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "request.post": [
+    {"path":"/admin/exchanges/:id/request","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "request.delete": [
+    {"path":"/admin/exchanges/:id/request","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ]
+}

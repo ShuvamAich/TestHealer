@@ -1,0 +1,34 @@
+{
+  "delivered.get": [
+    {"path":"/admin/events/delivered","title":"GET with the required resource unavailable","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}},
+    {"path":"/admin/events/delivered/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "delivered-payload.get": [
+    {"path":"/admin/events/delivered/:id/payload","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "failed.get": [
+    {"path":"/admin/events/failed","title":"GET with the required resource unavailable","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}},
+    {"path":"/admin/events/failed/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "failed-payload.get": [
+    {"path":"/admin/events/failed/:id/payload","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "failed-discard.post": [
+    {"path":"/admin/events/failed/discard","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "failed-retry.post": [
+    {"path":"/admin/events/failed/retry","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "failed-retry-preview.post": [
+    {"path":"/admin/events/failed/retry/preview","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "queue.get": [
+    {"path":"/admin/events/queue","title":"GET with the required resource unavailable","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "subscribers.get": [
+    {"path":"/admin/events/subscribers","title":"GET lists subscribers","expected":{"status":200,"media":"application/json","json":{"subscribers":"array","count":"number"}}}
+  ],
+  "summary.get": [
+    {"path":"/admin/events/summary","title":"GET returns the resource response","expected":{"status":200,"media":"application/json","json":{"summary":"null"}}}
+  ]
+}

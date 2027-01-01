@@ -1,0 +1,5 @@
+{
+  "payment-providers.get": [
+    {"path":"/store/payment-providers","title":"GET lists payment providers","expected":{"status":200,"media":"application/json","json":{"payment_providers":"array","count":"number","offset":"number","limit":"number"}},"query":{"region_id":"{{seed.regions}}"}}
+  ]
+}

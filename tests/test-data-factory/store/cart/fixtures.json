@@ -1,0 +1,7 @@
+{
+  "cart": { "region_id": "{{seed.regions}}", "items": [] },
+  "cart-with-item": {
+    "region_id": "{{seed.regions}}",
+    "items": [{ "variant_id": "{{seed.product-variants}}", "quantity": 1 }]
+  }
+}

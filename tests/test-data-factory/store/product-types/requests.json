@@ -1,0 +1,6 @@
+{
+  "product-types.get": [
+    {"path":"/store/product-types","title":"GET lists product types","expected":{"status":200,"media":"application/json","json":{"product_types":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/store/product-types/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ]
+}

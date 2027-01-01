@@ -1,0 +1,6 @@
+{
+  "adminActor": "user",
+  "customerActor": "customer",
+  "provider": "emailpass",
+  "unregisteredEmail": "missing@testhealer.test"
+}

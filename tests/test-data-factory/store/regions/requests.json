@@ -1,0 +1,6 @@
+{
+  "regions.get": [
+    {"path":"/store/regions","title":"GET lists regions","expected":{"status":200,"media":"application/json","json":{"regions":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/store/regions/:id","title":"GET with configured route parameters","expected":{"status":200,"media":"application/json","json":{"region":"object"}}}
+  ]
+}

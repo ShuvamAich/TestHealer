@@ -1,0 +1,16 @@
+{
+  "shipping-options.get": [
+    {"path":"/admin/shipping-options","title":"GET lists shipping options","expected":{"status":200,"media":"application/json","json":{"shipping_options":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/shipping-options/:id","title":"GET with configured route parameters","expected":{"status":200,"media":"application/json","json":{"shipping_option":"object"}}}
+  ],
+  "shipping-options.post": [
+    {"path":"/admin/shipping-options","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/shipping-options/:id","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_allowed"}}
+  ],
+  "shipping-options.delete": [
+    {"path":"/admin/shipping-options/:id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean"}}}
+  ],
+  "rules-batch.post": [
+    {"path":"/admin/shipping-options/:id/rules/batch","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{"created":"array","updated":"array","deleted":"object"}}}
+  ]
+}

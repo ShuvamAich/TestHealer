@@ -1,0 +1,57 @@
+{
+  "draft-orders.get": [
+    {"path":"/admin/draft-orders","title":"GET lists draft orders","expected":{"status":200,"media":"application/json","json":{"draft_orders":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/draft-orders/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "draft-orders.post": [
+    {"path":"/admin/draft-orders","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/draft-orders/:id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "draft-orders.delete": [
+    {"path":"/admin/draft-orders/:id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "convert-to-order.post": [
+    {"path":"/admin/draft-orders/:id/convert-to-order","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "edit.post": [
+    {"path":"/admin/draft-orders/:id/edit","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "edit.delete": [
+    {"path":"/admin/draft-orders/:id/edit","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "edit-confirm.post": [
+    {"path":"/admin/draft-orders/:id/edit/confirm","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "edit-items.post": [
+    {"path":"/admin/draft-orders/:id/edit/items","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/draft-orders/:id/edit/items/:action_id","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "edit-items.delete": [
+    {"path":"/admin/draft-orders/:id/edit/items/:action_id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "edit-items-item.post": [
+    {"path":"/admin/draft-orders/:id/edit/items/item/:item_id","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "edit-promotions.post": [
+    {"path":"/admin/draft-orders/:id/edit/promotions","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "edit-promotions.delete": [
+    {"path":"/admin/draft-orders/:id/edit/promotions","title":"DELETE with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "edit-request.post": [
+    {"path":"/admin/draft-orders/:id/edit/request","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "edit-shipping-methods.post": [
+    {"path":"/admin/draft-orders/:id/edit/shipping-methods","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/draft-orders/:id/edit/shipping-methods/:action_id","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "edit-shipping-methods.delete": [
+    {"path":"/admin/draft-orders/:id/edit/shipping-methods/:action_id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "edit-shipping-methods-method.post": [
+    {"path":"/admin/draft-orders/:id/edit/shipping-methods/method/:method_id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "edit-shipping-methods-method.delete": [
+    {"path":"/admin/draft-orders/:id/edit/shipping-methods/method/:method_id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ]
+}

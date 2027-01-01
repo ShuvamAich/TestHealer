@@ -1,0 +1,8 @@
+{
+  "shipping-options.get": [
+    {"path":"/store/shipping-options","title":"GET without the required cart ID","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"},"query":{"region_id":"{{seed.regions}}"}}
+  ],
+  "calculate.post": [
+    {"path":"/store/shipping-options/:id/calculate","title":"POST without the required cart ID","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ]
+}

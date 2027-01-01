@@ -1,0 +1,23 @@
+{
+  "product-options.get": [
+    {"path":"/admin/product-options","title":"GET lists product options","expected":{"status":200,"media":"application/json","json":{"product_options":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/product-options/:id","title":"GET with configured route parameters","expected":{"status":200,"media":"application/json","json":{"product_option":"object"}}}
+  ],
+  "product-options.post": [
+    {"path":"/admin/product-options","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/product-options/:id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "product-options.delete": [
+    {"path":"/admin/product-options/:id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean"}}}
+  ],
+  "values.get": [
+    {"path":"/admin/product-options/:id/values","title":"GET lists product option values","expected":{"status":200,"media":"application/json","json":{"product_option_values":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/product-options/:id/values/:value_id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "values.post": [
+    {"path":"/admin/product-options/:id/values/:value_id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "values.delete": [
+    {"path":"/admin/product-options/:id/values/:value_id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ]
+}

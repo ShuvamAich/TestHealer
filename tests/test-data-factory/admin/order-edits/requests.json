@@ -1,0 +1,31 @@
+{
+  "order-edits.post": [
+    {"path":"/admin/order-edits","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "order-edits.delete": [
+    {"path":"/admin/order-edits/:id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "confirm.post": [
+    {"path":"/admin/order-edits/:id/confirm","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "items.post": [
+    {"path":"/admin/order-edits/:id/items","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/order-edits/:id/items/:action_id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "items.delete": [
+    {"path":"/admin/order-edits/:id/items/:action_id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "items-item.post": [
+    {"path":"/admin/order-edits/:id/items/item/:item_id","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "request.post": [
+    {"path":"/admin/order-edits/:id/request","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "shipping-method.post": [
+    {"path":"/admin/order-edits/:id/shipping-method","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/order-edits/:id/shipping-method/:action_id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "shipping-method.delete": [
+    {"path":"/admin/order-edits/:id/shipping-method/:action_id","title":"DELETE with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ]
+}

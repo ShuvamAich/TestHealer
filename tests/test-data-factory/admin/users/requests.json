@@ -1,0 +1,24 @@
+{
+  "users.get": [
+    {"path":"/admin/users","title":"GET lists users","expected":{"status":200,"media":"application/json","json":{"users":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/users/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "users.post": [
+    {"path":"/admin/users/:id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "users.delete": [
+    {"path":"/admin/users/:id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean"}}}
+  ],
+  "auth-providers.get": [
+    {"path":"/admin/users/:id/auth-providers","title":"GET lists providers","expected":{"status":200,"media":"application/json","json":{"providers":"array"}}}
+  ],
+  "reset-password.post": [
+    {"path":"/admin/users/:id/reset-password","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "profile.get": [
+    {"path":"/admin/users/me","title":"GET returns the resource response","expected":{"status":200,"media":"application/json","json":{"user":"object"}}}
+  ],
+  "profile.post": [
+    {"path":"/admin/users/me","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{"user":"object"}}}
+  ]
+}

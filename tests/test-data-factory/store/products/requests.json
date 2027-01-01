@@ -1,0 +1,6 @@
+{
+  "products.get": [
+    {"path":"/store/products","title":"GET lists products with regional pricing","expected":{"status":200,"media":"application/json","json":{"products":"array","count":"number","offset":"number","limit":"number"}},"query":{"region_id":"{{seed.regions}}","fields":"+variants.calculated_price"}},
+    {"path":"/store/products/:id","title":"GET with a seeded product ID","expected":{"status":200,"media":"application/json","json":{"product":"object"}},"query":{"region_id":"{{seed.regions}}"}}
+  ]
+}

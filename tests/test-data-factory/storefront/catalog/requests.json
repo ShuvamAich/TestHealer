@@ -1,0 +1,8 @@
+{
+  "lookup.post": [
+    {"path":"/ucp/v1/catalog/lookup","title":"POST with a known product handle","expected":{"status":200,"media":"application/json","json":{"ucp":"object","products":"array","messages":"array"}},"body":{"ids":["{{productHandle}}"]}}
+  ],
+  "search.post": [
+    {"path":"/ucp/v1/catalog/search","title":"POST with a catalogue search query","expected":{"status":200,"media":"application/json","json":{"ucp":"object","products":"array","pagination":"object","messages":"array"}},"body":{"query":"{{productHandle}}"}}
+  ]
+}

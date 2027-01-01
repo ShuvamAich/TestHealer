@@ -1,0 +1,14 @@
+{
+  "configuration.get": [
+    {"path":"/admin/layouts/:zone/configuration","title":"GET with configured route parameters","expected":{"status":200,"media":"application/json","json":{"personal_configuration":"null","default_configuration":"null","active_scope":"string"}}}
+  ],
+  "configuration.post": [
+    {"path":"/admin/layouts/:zone/configuration","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "configuration.delete": [
+    {"path":"/admin/layouts/:zone/configuration","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"success":"boolean"}}}
+  ],
+  "configurations.get": [
+    {"path":"/admin/layouts/configurations","title":"GET lists layout configurations","expected":{"status":200,"media":"application/json","json":{"layout_configurations":"array","count":"number","offset":"number","limit":"number"}}}
+  ]
+}

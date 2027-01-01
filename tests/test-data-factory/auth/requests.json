@@ -1,0 +1,59 @@
+{
+  "login.get": [
+    {"path":"/auth/:actor_type/:auth_provider","title":"GET without credentials","expected":{"status":401,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"unauthorized"}}
+  ],
+  "callback.get": [
+    {"path":"/auth/:actor_type/:auth_provider/callback","title":"GET with the email/password provider","expected":{"status":401,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"unauthorized"}}
+  ],
+  "callback.post": [
+    {"path":"/auth/:actor_type/:auth_provider/callback","title":"POST with the email/password provider","expected":{"status":401,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"unauthorized"}}
+  ],
+  "register.post": [
+    {"path":"/auth/:actor_type/:auth_provider/register","title":"POST with a new email and password","expected":{"status":200,"media":"application/json","json":{"token":"string"}},"body":{"email":"endpoint-{{uniqueId}}@testhealer.test","password":"{{adminPassword}}"}}
+  ],
+  "reset-password.post": [
+    {"path":"/auth/:actor_type/:auth_provider/reset-password","title":"POST with an unregistered email","expected":{"status":201,"media":"text/plain"},"body":{"identifier":"{{unregisteredEmail}}"}}
+  ],
+  "update.post": [
+    {"path":"/auth/:actor_type/:auth_provider/update","title":"POST without a password reset token","expected":{"status":401,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"unauthorized"}}
+  ],
+  "providers.get": [
+    {"path":"/auth/:actor_type/providers","title":"GET lists providers for the customer actor","expected":{"status":200,"media":"application/json","json":{"providers":"array"}}}
+  ],
+  "user.post": [
+    {"path":"/auth/:auth_provider/user","title":"POST with an identity that already has an account","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "mfa-challenges-verify.post": [
+    {"path":"/auth/mfa/challenges/:id/verify","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "mfa-factors.get": [
+    {"path":"/auth/mfa/factors","title":"GET lists mfa factors","expected":{"status":200,"media":"application/json","json":{"mfa_factors":"array"}}}
+  ],
+  "mfa-factors.post": [
+    {"path":"/auth/mfa/factors","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "mfa-factors.delete": [
+    {"path":"/auth/mfa/factors/:id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "mfa-factors-verify.post": [
+    {"path":"/auth/mfa/factors/:id/verify","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "mfa-recovery-codes.post": [
+    {"path":"/auth/mfa/recovery-codes","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "session.post": [
+    {"path":"/auth/session","title":"POST with a valid admin token","expected":{"status":200,"media":"application/json","json":{"user":"object"}}}
+  ],
+  "session.delete": [
+    {"path":"/auth/session","title":"DELETE with an active session cookie","expected":{"status":200,"media":"application/json","json":{"success":"boolean"}},"fixture":"admin-session"}
+  ],
+  "token-refresh.post": [
+    {"path":"/auth/token/refresh","title":"POST with a valid admin token","expected":{"status":200,"media":"application/json","json":{"token":"string"}}}
+  ],
+  "verification-confirm.post": [
+    {"path":"/auth/verification/confirm","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "verification-request.post": [
+    {"path":"/auth/verification/request","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ]
+}

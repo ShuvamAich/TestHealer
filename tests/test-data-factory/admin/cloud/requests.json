@@ -1,0 +1,11 @@
+{
+  "announcement-preferences.get": [
+    {"path":"/admin/cloud/announcement-preferences","title":"GET returns the resource response","expected":{"status":200,"media":"application/json","json":{"announcement_preferences":"object"}}}
+  ],
+  "announcement-preferences.post": [
+    {"path":"/admin/cloud/announcement-preferences","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{"announcement_preferences":"object"}}}
+  ],
+  "announcements.get": [
+    {"path":"/admin/cloud/announcements","title":"GET lists announcements","expected":{"status":200,"media":"application/json","json":{"announcements":"array"}}}
+  ]
+}

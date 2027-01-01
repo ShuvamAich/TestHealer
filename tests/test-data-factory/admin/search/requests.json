@@ -1,0 +1,5 @@
+{
+  "search.get": [
+    {"path":"/admin/search","title":"GET lists results","expected":{"status":200,"media":"application/json","json":{"results":"array"}}}
+  ]
+}

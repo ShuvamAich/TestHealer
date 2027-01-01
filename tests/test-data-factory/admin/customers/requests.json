@@ -1,0 +1,30 @@
+{
+  "customers.get": [
+    {"path":"/admin/customers","title":"GET lists customers","expected":{"status":200,"media":"application/json","json":{"customers":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/customers/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "customers.post": [
+    {"path":"/admin/customers","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{"customer":"object"}}},
+    {"path":"/admin/customers/:id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "customers.delete": [
+    {"path":"/admin/customers/:id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean"}}}
+  ],
+  "addresses.get": [
+    {"path":"/admin/customers/:id/addresses","title":"GET lists addresses","expected":{"status":200,"media":"application/json","json":{"addresses":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/customers/:id/addresses/:address_id","title":"GET with configured route parameters","expected":{"status":200,"media":"application/json","json":{}}}
+  ],
+  "addresses.post": [
+    {"path":"/admin/customers/:id/addresses","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}},
+    {"path":"/admin/customers/:id/addresses/:address_id","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{}}}
+  ],
+  "addresses.delete": [
+    {"path":"/admin/customers/:id/addresses/:address_id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean"}}}
+  ],
+  "customer-groups.post": [
+    {"path":"/admin/customers/:id/customer-groups","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{}}}
+  ],
+  "export.post": [
+    {"path":"/admin/customers/export","title":"POST accepts the request for asynchronous processing","expected":{"status":202,"media":"application/json","json":{"transaction_id":"string"}}}
+  ]
+}

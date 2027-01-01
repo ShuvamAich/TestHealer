@@ -1,0 +1,53 @@
+{
+  "claims.get": [
+    {"path":"/admin/claims","title":"GET lists claims","expected":{"status":200,"media":"application/json","json":{"claims":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/claims/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "claims.post": [
+    {"path":"/admin/claims","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "cancel.post": [
+    {"path":"/admin/claims/:id/cancel","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "claim-items.post": [
+    {"path":"/admin/claims/:id/claim-items","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/claims/:id/claim-items/:action_id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "claim-items.delete": [
+    {"path":"/admin/claims/:id/claim-items/:action_id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "inbound-items.post": [
+    {"path":"/admin/claims/:id/inbound/items","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/claims/:id/inbound/items/:action_id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "inbound-items.delete": [
+    {"path":"/admin/claims/:id/inbound/items/:action_id","title":"DELETE with a missing claim ID","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "inbound-shipping-method.post": [
+    {"path":"/admin/claims/:id/inbound/shipping-method","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/claims/:id/inbound/shipping-method/:action_id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "inbound-shipping-method.delete": [
+    {"path":"/admin/claims/:id/inbound/shipping-method/:action_id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "outbound-items.post": [
+    {"path":"/admin/claims/:id/outbound/items","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/claims/:id/outbound/items/:action_id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "outbound-items.delete": [
+    {"path":"/admin/claims/:id/outbound/items/:action_id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "outbound-shipping-method.post": [
+    {"path":"/admin/claims/:id/outbound/shipping-method","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/claims/:id/outbound/shipping-method/:action_id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "outbound-shipping-method.delete": [
+    {"path":"/admin/claims/:id/outbound/shipping-method/:action_id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "request.post": [
+    {"path":"/admin/claims/:id/request","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "request.delete": [
+    {"path":"/admin/claims/:id/request","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ]
+}

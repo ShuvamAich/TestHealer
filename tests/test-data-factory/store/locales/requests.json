@@ -1,0 +1,5 @@
+{
+  "locales.get": [
+    {"path":"/store/locales","title":"GET lists locales","expected":{"status":200,"media":"application/json","json":{"locales":"array"}}}
+  ]
+}

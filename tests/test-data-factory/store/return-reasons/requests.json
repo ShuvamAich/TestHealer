@@ -1,0 +1,6 @@
+{
+  "return-reasons.get": [
+    {"path":"/store/return-reasons","title":"GET lists return reasons","expected":{"status":200,"media":"application/json","json":{"return_reasons":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/store/return-reasons/:id","title":"GET with configured route parameters","expected":{"status":200,"media":"application/json","json":{}}}
+  ]
+}

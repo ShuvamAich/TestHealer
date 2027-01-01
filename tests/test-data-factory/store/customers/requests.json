@@ -1,0 +1,22 @@
+{
+  "customers.post": [
+    {"path":"/store/customers","title":"POST without an authenticated customer","expected":{"status":401,"media":"application/json","json":{"message":"string"}}}
+  ],
+  "profile.get": [
+    {"path":"/store/customers/me","title":"GET without an authenticated customer","expected":{"status":401,"media":"application/json","json":{"message":"string"}}}
+  ],
+  "profile.post": [
+    {"path":"/store/customers/me","title":"POST without an authenticated customer","expected":{"status":401,"media":"application/json","json":{"message":"string"}}}
+  ],
+  "addresses.get": [
+    {"path":"/store/customers/me/addresses","title":"GET without an authenticated customer","expected":{"status":401,"media":"application/json","json":{"message":"string"}}},
+    {"path":"/store/customers/me/addresses/:address_id","title":"GET without an authenticated customer","expected":{"status":401,"media":"application/json","json":{"message":"string"}}}
+  ],
+  "addresses.post": [
+    {"path":"/store/customers/me/addresses","title":"POST without an authenticated customer","expected":{"status":401,"media":"application/json","json":{"message":"string"}}},
+    {"path":"/store/customers/me/addresses/:address_id","title":"POST without an authenticated customer","expected":{"status":401,"media":"application/json","json":{"message":"string"}}}
+  ],
+  "addresses.delete": [
+    {"path":"/store/customers/me/addresses/:address_id","title":"DELETE without an authenticated customer","expected":{"status":401,"media":"application/json","json":{"message":"string"}}}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "checkout-sessions.post": [
+    {"path":"/ucp/v1/checkout-sessions","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"ucp":"object","messages":"array"},"messageCode":"invalid_request"}}
+  ],
+  "checkout-sessions.get": [
+    {"path":"/ucp/v1/checkout-sessions/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"ucp":"object","messages":"array"},"messageCode":"not_found"}}
+  ],
+  "checkout-sessions.put": [
+    {"path":"/ucp/v1/checkout-sessions/:id","title":"PUT with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"ucp":"object","messages":"array"},"messageCode":"not_found"}}
+  ],
+  "cancel.post": [
+    {"path":"/ucp/v1/checkout-sessions/:id/cancel","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"ucp":"object","messages":"array"},"messageCode":"not_found"}}
+  ],
+  "complete.post": [
+    {"path":"/ucp/v1/checkout-sessions/:id/complete","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"ucp":"object","messages":"array"},"messageCode":"not_found"}}
+  ]
+}

@@ -160,12 +160,13 @@ evidence to TestPilot AI.
 ### Framework design and coding standards
 
 - Use Playwright Test with TypeScript.
-- Use `defineConfig` and environment-specific configuration.
+- Use `defineConfig` for local and CI settings. Validate the storefront and
+  API URLs and required environment variables before the suite runs. Supply
+  credentials through local environment files or CI secrets.
 - Organise tests by business capability and test layer.
-- Use Page Object Model selectively for complex pages and reusable workflows;
-  do not create page objects that merely wrap every locator.
-- Use fixtures for authenticated users, API clients, test data, page objects
-  and environment setup.
+- Use page objects for complex pages and reusable components for shared UI
+  such as the cart summary. Keep business assertions in the test so the
+  expected outcome is clear.
 - Prefer accessible locators: `getByRole`, `getByLabel`, `getByText` where
   unambiguous, and `getByTestId` where a stable test contract is needed.
 - Prefer user-facing locators over brittle CSS and XPath selectors.
@@ -176,17 +177,30 @@ evidence to TestPilot AI.
 - Do not use fixed sleeps (`waitForTimeout`) as normal synchronisation.
   Use explicit, meaningful conditions when the application requires them.
 - Keep tests independent and safe to run in any order.
-- Use API-based setup for data where it makes tests faster and clearer;
-  retain UI tests for user-facing behaviour.
-- Use deterministic test data and explicit cleanup.
-- Avoid shared mutable accounts, carts and orders across parallel tests.
+
+### Fixtures, test data, and cleanup
+
+- Declare fixture dependencies explicitly. For example, an authenticated API
+  client depends on a test account, and a cart fixture depends on that client
+  when the scenario requires a signed-in shopper.
+- Use stable seed data for catalogue reads and API-based factories for
+  mutable data. Give each test attempt its own accounts, carts, and orders
+  as needed. Share worker fixtures only when their data is read-only or
+  isolated to that worker.
+- Give the fixture that creates a resource responsibility for cleaning it
+  up. Track created IDs and tear down test-owned data even if setup only
+  partly succeeds or an assertion fails. Use a disposable test database for
+  resources the application cannot safely delete through its APIs.
+- Report cleanup errors with the affected test and resource identifiers.
+  Preserve the original failure and its evidence when teardown also fails.
 
 ### Parallel execution and retries
 
 - Enable parallel execution for independent tests.
 - Configure worker counts according to CI resources and application capacity.
 - Use unique data per test or worker to prevent cross-test interference.
-- Use separate browser contexts and isolated storage state where appropriate.
+- Use a fresh browser context for each UI test. Scope any reused
+  authentication state to the test or its isolated worker account.
 - Use projects for selected browsers and device profiles when coverage expands.
 - Introduce sharding across GitHub Actions jobs only when suite duration
   justifies it.
@@ -244,6 +258,9 @@ Configure Playwright reporters to produce:
 - Browser console errors.
 - Failed request metadata and selected response details.
 - Test duration, retry count, worker, project and environment metadata.
+
+Use separate artifact paths for each run, project, and attempt so parallel
+tests and retries cannot overwrite each other's evidence.
 
 Create an evidence collector that normalises these outputs into a common
 failure record. The collector should link to large artifacts rather than
@@ -311,9 +328,12 @@ agents.
 
 ### Acceptance criteria
 
-- Tests run independently and reliably in local and CI environments.
+- Tests pass individually and in parallel using the same fixtures in local
+  and CI environments.
 - No routine fixed sleeps are used for synchronisation.
 - Parallel runs do not corrupt shared test data.
+- A test that fails after creating data runs fixture teardown and retains its
+  original failure details.
 - Retry-only passes are visible as flaky signals.
 - Mocked and real-backend tests are clearly separated.
 - Failures produce machine-readable reports and useful artifacts.

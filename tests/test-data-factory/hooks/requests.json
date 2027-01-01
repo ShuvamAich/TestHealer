@@ -1,0 +1,5 @@
+{
+  "payment.post": [
+    {"path":"/hooks/payment/:provider","title":"POST with an unconfigured payment provider","expected":{"status":400,"media":"application/json","json":{"message":"string"}}}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "auth.get": [
+    {"path":"/cloud/auth","title":"GET returns the Cloud authentication configuration","expected":{"status":200,"media":"application/json","json":{"enabled":"boolean"}}}
+  ],
+  "auth-users.post": [
+    {"path":"/cloud/auth/users","title":"POST with an identity that already has an account","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ]
+}

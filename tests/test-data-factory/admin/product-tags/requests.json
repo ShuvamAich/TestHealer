@@ -1,0 +1,13 @@
+{
+  "product-tags.get": [
+    {"path":"/admin/product-tags","title":"GET lists product tags","expected":{"status":200,"media":"application/json","json":{"product_tags":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/product-tags/:id","title":"GET with configured route parameters","expected":{"status":200,"media":"application/json","json":{}}}
+  ],
+  "product-tags.post": [
+    {"path":"/admin/product-tags","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/product-tags/:id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "product-tags.delete": [
+    {"path":"/admin/product-tags/:id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean"}}}
+  ]
+}

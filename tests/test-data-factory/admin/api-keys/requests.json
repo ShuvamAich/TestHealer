@@ -1,0 +1,19 @@
+{
+  "api-keys.get": [
+    {"path":"/admin/api-keys","title":"GET lists api keys","expected":{"status":200,"media":"application/json","json":{"api_keys":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/api-keys/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "api-keys.post": [
+    {"path":"/admin/api-keys","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/api-keys/:id","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "api-keys.delete": [
+    {"path":"/admin/api-keys/:id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean"}}}
+  ],
+  "revoke.post": [
+    {"path":"/admin/api-keys/:id/revoke","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{}}}
+  ],
+  "sales-channels.post": [
+    {"path":"/admin/api-keys/:id/sales-channels","title":"POST with valid request data","expected":{"status":200,"media":"application/json","json":{"api_key":"object"}},"body":{"add":["{{seed.sales-channels}}"]},"fixture":"publishable-api-key"}
+  ]
+}

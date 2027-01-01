@@ -1,0 +1,22 @@
+{
+  "stock-locations.get": [
+    {"path":"/admin/stock-locations","title":"GET lists stock locations","expected":{"status":200,"media":"application/json","json":{"stock_locations":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/stock-locations/:id","title":"GET with configured route parameters","expected":{"status":200,"media":"application/json","json":{"stock_location":"object"}}}
+  ],
+  "stock-locations.post": [
+    {"path":"/admin/stock-locations","title":"POST with valid request data","expected":{"status":200,"media":"application/json","json":{"stock_location":"object"}},"body":{"name":"Endpoint {{uniqueId}}","address":{"country_code":"{{countryCode}}","address_1":"Test Street"}}},
+    {"path":"/admin/stock-locations/:id","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{}}}
+  ],
+  "stock-locations.delete": [
+    {"path":"/admin/stock-locations/:id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean"}}}
+  ],
+  "fulfillment-providers.post": [
+    {"path":"/admin/stock-locations/:id/fulfillment-providers","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{}}}
+  ],
+  "fulfillment-sets.post": [
+    {"path":"/admin/stock-locations/:id/fulfillment-sets","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "sales-channels.post": [
+    {"path":"/admin/stock-locations/:id/sales-channels","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{}}}
+  ]
+}

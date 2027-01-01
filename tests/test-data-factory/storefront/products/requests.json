@@ -1,0 +1,8 @@
+{
+  "product-markdown-alias.get": [
+    {"path":"/:countryCode/products/:handle.md","title":"GET with configured route parameters","expected":{"status":200,"media":"text/markdown"}}
+  ],
+  "product-markdown.get": [
+    {"path":"/:countryCode/products/:handle/markdown","title":"GET with configured route parameters","expected":{"status":200,"media":"text/markdown"}}
+  ]
+}

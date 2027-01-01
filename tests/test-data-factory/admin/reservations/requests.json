@@ -1,0 +1,13 @@
+{
+  "reservations.get": [
+    {"path":"/admin/reservations","title":"GET lists reservations","expected":{"status":200,"media":"application/json","json":{"reservations":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/reservations/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "reservations.post": [
+    {"path":"/admin/reservations","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/reservations/:id","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "reservations.delete": [
+    {"path":"/admin/reservations/:id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean"}}}
+  ]
+}

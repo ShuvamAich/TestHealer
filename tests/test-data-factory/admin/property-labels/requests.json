@@ -1,0 +1,16 @@
+{
+  "property-labels.get": [
+    {"path":"/admin/property-labels","title":"GET with the required resource unavailable","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}},
+    {"path":"/admin/property-labels/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "property-labels.post": [
+    {"path":"/admin/property-labels","title":"POST with the required resource unavailable","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}},
+    {"path":"/admin/property-labels/:id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "property-labels.delete": [
+    {"path":"/admin/property-labels/:id","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "batch.post": [
+    {"path":"/admin/property-labels/batch","title":"POST with the required resource unavailable","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ]
+}

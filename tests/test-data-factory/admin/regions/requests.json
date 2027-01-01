@@ -1,0 +1,13 @@
+{
+  "regions.get": [
+    {"path":"/admin/regions","title":"GET lists regions","expected":{"status":200,"media":"application/json","json":{"regions":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/regions/:id","title":"GET with configured route parameters","expected":{"status":200,"media":"application/json","json":{"region":"object"}}}
+  ],
+  "regions.post": [
+    {"path":"/admin/regions","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/regions/:id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "regions.delete": [
+    {"path":"/admin/regions/:id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean"}}}
+  ]
+}

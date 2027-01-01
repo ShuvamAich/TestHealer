@@ -1,0 +1,8 @@
+{
+  "details.get": [
+    {"path":"/admin/index/details","title":"GET with the required resource unavailable","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "sync.post": [
+    {"path":"/admin/index/sync","title":"POST with the required resource unavailable","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ]
+}

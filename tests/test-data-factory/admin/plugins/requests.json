@@ -1,0 +1,5 @@
+{
+  "plugins.get": [
+    {"path":"/admin/plugins","title":"GET lists plugins","expected":{"status":200,"media":"application/json","json":{"plugins":"array"}}}
+  ]
+}

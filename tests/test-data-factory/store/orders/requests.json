@@ -1,0 +1,18 @@
+{
+  "orders.get": [
+    {"path":"/store/orders","title":"GET without an authenticated customer","expected":{"status":401,"media":"application/json","json":{"message":"string"}}},
+    {"path":"/store/orders/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "transfer-accept.post": [
+    {"path":"/store/orders/:id/transfer/accept","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "transfer-cancel.post": [
+    {"path":"/store/orders/:id/transfer/cancel","title":"POST without an authenticated customer","expected":{"status":401,"media":"application/json","json":{"message":"string"}}}
+  ],
+  "transfer-decline.post": [
+    {"path":"/store/orders/:id/transfer/decline","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "transfer-request.post": [
+    {"path":"/store/orders/:id/transfer/request","title":"POST without an authenticated customer","expected":{"status":401,"media":"application/json","json":{"message":"string"}}}
+  ]
+}

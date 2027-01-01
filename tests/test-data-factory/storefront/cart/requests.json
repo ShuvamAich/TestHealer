@@ -1,0 +1,23 @@
+{
+  "add.post": [
+    {"path":"/:countryCode/cart/add","title":"POST with a valid variant in the cart form","expected":{"status":303,"media":"","location":"/dk/cart"},"form":{"variant_id":"{{seed.product-variants}}","quantity":"1"}}
+  ],
+  "resume.get": [
+    {"path":"/:countryCode/cart/resume/:cartId","title":"GET with a missing cart ID","expected":{"status":410,"media":"text/plain"}}
+  ],
+  "buy.get": [
+    {"path":"/buy/:items","title":"GET with a valid purchase permalink","expected":{"status":303,"media":"","location":"/dk/checkout"}}
+  ],
+  "cart.post": [
+    {"path":"/ucp/v1/cart","title":"POST with a valid line item","expected":{"status":201,"media":"application/json","json":{"ucp":"object","id":"string","currency":"string","line_items":"array","totals":"array","continue_url":"string","messages":"array"}},"body":{"line_items":[{"item":{"id":"{{seed.product-variants}}"},"quantity":1}]}}
+  ],
+  "cart.get": [
+    {"path":"/ucp/v1/cart/:cartId","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"ucp":"object","messages":"array"},"messageCode":"not_found"}}
+  ],
+  "cart.put": [
+    {"path":"/ucp/v1/cart/:cartId","title":"PUT with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"ucp":"object","messages":"array"},"messageCode":"invalid_request"}}
+  ],
+  "cart.delete": [
+    {"path":"/ucp/v1/cart/:cartId","title":"DELETE with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"ucp":"object","messages":"array"},"messageCode":"not_found"}}
+  ]
+}

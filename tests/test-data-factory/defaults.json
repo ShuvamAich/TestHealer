@@ -1,0 +1,9 @@
+{
+  "countryCode": "dk",
+  "productHandle": "sweatpants",
+  "currencyCode": "eur",
+  "fulfillmentProvider": "manual_manual",
+  "missingResourceId": "testhealer_missing_resource",
+  "missingCode": "testhealer-missing",
+  "missingPaymentProvider": "testhealer_missing"
+}

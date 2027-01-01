@@ -1,0 +1,16 @@
+{
+  "customer-groups.get": [
+    {"path":"/admin/customer-groups","title":"GET lists customer groups","expected":{"status":200,"media":"application/json","json":{"customer_groups":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/customer-groups/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "customer-groups.post": [
+    {"path":"/admin/customer-groups","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/customer-groups/:id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "customer-groups.delete": [
+    {"path":"/admin/customer-groups/:id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean"}}}
+  ],
+  "customers.post": [
+    {"path":"/admin/customer-groups/:id/customers","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{}}}
+  ]
+}

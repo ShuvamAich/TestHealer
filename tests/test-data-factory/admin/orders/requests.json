@@ -1,0 +1,60 @@
+{
+  "orders.get": [
+    {"path":"/admin/orders","title":"GET lists orders","expected":{"status":200,"media":"application/json","json":{"orders":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/orders/:id","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "orders.post": [
+    {"path":"/admin/orders/:id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "archive.post": [
+    {"path":"/admin/orders/:id/archive","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "cancel.post": [
+    {"path":"/admin/orders/:id/cancel","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "changes.get": [
+    {"path":"/admin/orders/:id/changes","title":"GET lists order changes","expected":{"status":200,"media":"application/json","json":{"order_changes":"array"}}}
+  ],
+  "complete.post": [
+    {"path":"/admin/orders/:id/complete","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "credit-lines.post": [
+    {"path":"/admin/orders/:id/credit-lines","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "fulfillments.post": [
+    {"path":"/admin/orders/:id/fulfillments","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "fulfillments-cancel.post": [
+    {"path":"/admin/orders/:id/fulfillments/:fulfillment_id/cancel","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "fulfillments-mark-as-delivered.post": [
+    {"path":"/admin/orders/:id/fulfillments/:fulfillment_id/mark-as-delivered","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "fulfillments-shipments.post": [
+    {"path":"/admin/orders/:id/fulfillments/:fulfillment_id/shipments","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "line-items.get": [
+    {"path":"/admin/orders/:id/line-items","title":"GET lists order items","expected":{"status":200,"media":"application/json","json":{"order_items":"array"}}}
+  ],
+  "payment-sessions-authorize.post": [
+    {"path":"/admin/orders/:id/payment-sessions/authorize","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "preview.get": [
+    {"path":"/admin/orders/:id/preview","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "shipping-options.get": [
+    {"path":"/admin/orders/:id/shipping-options","title":"GET with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "transfer.post": [
+    {"path":"/admin/orders/:id/transfer","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "transfer-cancel.post": [
+    {"path":"/admin/orders/:id/transfer/cancel","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "transfer-guest.post": [
+    {"path":"/admin/orders/:id/transfer/guest","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "export.post": [
+    {"path":"/admin/orders/export","title":"POST accepts the request for asynchronous processing","expected":{"status":202,"media":"application/json","json":{"transaction_id":"string"}}}
+  ]
+}

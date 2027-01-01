@@ -1,0 +1,5 @@
+{
+  "custom.get": [
+    {"path":"/admin/custom","title":"GET returns the resource response","expected":{"status":200,"media":"text/plain"}}
+  ]
+}

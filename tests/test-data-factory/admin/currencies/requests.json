@@ -1,0 +1,6 @@
+{
+  "currencies.get": [
+    {"path":"/admin/currencies","title":"GET lists currencies","expected":{"status":200,"media":"application/json","json":{"currencies":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/currencies/:code","title":"GET with configured route parameters","expected":{"status":200,"media":"application/json","json":{"currency":"object"}}}
+  ]
+}

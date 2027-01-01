@@ -1,0 +1,11 @@
+{
+  "llms.get": [
+    {"path":"/llms.txt","title":"GET returns the resource response","expected":{"status":200,"media":"text/markdown"}}
+  ],
+  "robots.get": [
+    {"path":"/robots.txt","title":"GET returns the resource response","expected":{"status":200,"media":"text/plain"}}
+  ],
+  "sitemap.get": [
+    {"path":"/sitemap.xml","title":"GET returns the resource response","expected":{"status":200,"media":"application/xml"}}
+  ]
+}

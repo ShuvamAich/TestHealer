@@ -1,0 +1,9 @@
+{
+  "payment-collections.post": [
+    {"path":"/store/payment-collections","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "payment-sessions.post": [
+    {"path":"/store/payment-collections/:id/payment-sessions","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/store/payment-collections/:id/payment-sessions/:session_id","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "price-preferences.get": [
+    {"path":"/admin/price-preferences","title":"GET lists price preferences","expected":{"status":200,"media":"application/json","json":{"price_preferences":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/price-preferences/:id","title":"GET with configured route parameters","expected":{"status":200,"media":"application/json","json":{}}}
+  ],
+  "price-preferences.post": [
+    {"path":"/admin/price-preferences","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/price-preferences/:id","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{}}}
+  ],
+  "price-preferences.delete": [
+    {"path":"/admin/price-preferences/:id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean"}}}
+  ]
+}

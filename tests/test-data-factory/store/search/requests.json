@@ -1,0 +1,5 @@
+{
+  "search.post": [
+    {"path":"/store/search","title":"POST with a product search query","expected":{"status":200,"media":"application/json","json":{"results":"array"}},"body":{"entity":"product","filters":{"q":"{{productHandle}}"},"pagination":{"take":1}}}
+  ]
+}

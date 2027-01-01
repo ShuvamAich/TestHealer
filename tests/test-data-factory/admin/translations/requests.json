@@ -1,0 +1,20 @@
+{
+  "translations.get": [
+    {"path":"/admin/translations","title":"GET lists translations","expected":{"status":200,"media":"application/json","json":{"translations":"array","count":"number","offset":"number","limit":"number"}}}
+  ],
+  "batch.post": [
+    {"path":"/admin/translations/batch","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{"created":"array","updated":"array","deleted":"object"}}}
+  ],
+  "entities.get": [
+    {"path":"/admin/translations/entities","title":"GET with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "settings.get": [
+    {"path":"/admin/translations/settings","title":"GET returns the resource response","expected":{"status":200,"media":"application/json","json":{"translation_settings":"object"}}}
+  ],
+  "settings-batch.post": [
+    {"path":"/admin/translations/settings/batch","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{"created":"array","updated":"array","deleted":"object"}}}
+  ],
+  "statistics.get": [
+    {"path":"/admin/translations/statistics","title":"GET with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ]
+}

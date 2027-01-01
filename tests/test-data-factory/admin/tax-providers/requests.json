@@ -1,0 +1,5 @@
+{
+  "tax-providers.get": [
+    {"path":"/admin/tax-providers","title":"GET lists tax providers","expected":{"status":200,"media":"application/json","json":{"tax_providers":"array","count":"number","offset":"number","limit":"number"}}}
+  ]
+}

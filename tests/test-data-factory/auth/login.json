@@ -1,0 +1,21 @@
+{
+  "path": "/auth/:actor_type/:auth_provider",
+  "pathParameters": { "actor_type": "{{adminActor}}" },
+  "authorized": { "status": 200, "media": "application/json", "json": { "token": "string" } },
+  "unauthorized": { "status": 401, "media": "application/json", "json": { "type": "string", "message": "string" }, "errorType": "unauthorized" },
+  "tokenCheck": {
+    "path": "/admin/users/me",
+    "title": "GET with the token issued by login",
+    "expected": { "status": 200, "media": "application/json", "json": { "user": "object" } }
+  },
+  "cases": [
+    { "title": "POST with valid credentials", "response": "authorized", "body": { "email": "{{adminEmail}}", "password": "{{adminPassword}}" } },
+    { "title": "POST with an unregistered email and invalid password", "response": "unauthorized", "body": { "email": "{{unregisteredEmail}}", "password": "invalid-endpoint-password" } },
+    { "title": "POST with a registered email and invalid password", "response": "unauthorized", "body": { "email": "{{adminEmail}}", "password": "invalid-endpoint-password" } },
+    { "title": "POST with an unregistered email and valid password", "response": "unauthorized", "body": { "email": "{{unregisteredEmail}}", "password": "{{adminPassword}}" } },
+    { "title": "POST with a password and missing email", "response": "unauthorized", "body": { "password": "{{adminPassword}}" } },
+    { "title": "POST with an empty JSON body", "response": "unauthorized", "body": {} },
+    { "title": "POST with no request body", "response": "unauthorized", "body": null },
+    { "title": "POST with valid credentials and verify the issued token", "response": "authorized", "body": { "email": "{{adminEmail}}", "password": "{{adminPassword}}" }, "verifyToken": true }
+  ]
+}

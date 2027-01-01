@@ -1,0 +1,16 @@
+{
+  "sales-channels.get": [
+    {"path":"/admin/sales-channels","title":"GET lists sales channels","expected":{"status":200,"media":"application/json","json":{"sales_channels":"array","count":"number","offset":"number","limit":"number"}}},
+    {"path":"/admin/sales-channels/:id","title":"GET with configured route parameters","expected":{"status":200,"media":"application/json","json":{"sales_channel":"object"}}}
+  ],
+  "sales-channels.post": [
+    {"path":"/admin/sales-channels","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}},
+    {"path":"/admin/sales-channels/:id","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "sales-channels.delete": [
+    {"path":"/admin/sales-channels/:id","title":"DELETE with a valid request","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean"}}}
+  ],
+  "products.post": [
+    {"path":"/admin/sales-channels/:id/products","title":"POST with an empty request body","expected":{"status":200,"media":"application/json","json":{}}}
+  ]
+}

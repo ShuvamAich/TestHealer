@@ -1,0 +1,34 @@
+{
+  "cart.post": [
+    {"path":"/store/carts","title":"POST with a valid region ID","expected":{"status":200,"media":"application/json","json":{"cart":"object"}},"body":{"region_id":"{{seed.regions}}"}},
+    {"path":"/store/carts/:id","title":"POST with valid cart metadata","expected":{"status":200,"media":"application/json","json":{"cart":"object"}},"body":{"metadata":{"endpoint_check":true}},"fixture":"cart"}
+  ],
+  "cart.get": [
+    {"path":"/store/carts/:id","title":"GET with a newly created cart ID","expected":{"status":200,"media":"application/json","json":{"cart":"object"}},"fixture":"cart"}
+  ],
+  "complete.post": [
+    {"path":"/store/carts/:id/complete","title":"POST with an unknown cart ID","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ],
+  "customer.post": [
+    {"path":"/store/carts/:id/customer","title":"POST without an authenticated customer","expected":{"status":401,"media":"application/json","json":{"message":"string"}}}
+  ],
+  "line-items.post": [
+    {"path":"/store/carts/:id/line-items","title":"POST with a valid variant ID and quantity","expected":{"status":200,"media":"application/json","json":{"cart":"object"}},"body":{"variant_id":"{{seed.product-variants}}","quantity":1},"fixture":"cart"},
+    {"path":"/store/carts/:id/line-items/:line_id","title":"POST with a valid line item ID and quantity","expected":{"status":200,"media":"application/json","json":{"cart":"object"}},"body":{"quantity":2},"fixture":"cart-with-item"}
+  ],
+  "line-items.delete": [
+    {"path":"/store/carts/:id/line-items/:line_id","title":"DELETE with a seeded line item ID","expected":{"status":200,"media":"application/json","json":{"id":"string","object":"string","deleted":"boolean","parent":"object"}},"fixture":"cart-with-item"}
+  ],
+  "promotions.post": [
+    {"path":"/store/carts/:id/promotions","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "promotions.delete": [
+    {"path":"/store/carts/:id/promotions","title":"DELETE with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "shipping-methods.post": [
+    {"path":"/store/carts/:id/shipping-methods","title":"POST with invalid or incomplete request data","expected":{"status":400,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"invalid_data"}}
+  ],
+  "taxes.post": [
+    {"path":"/store/carts/:id/taxes","title":"POST with an unknown resource identifier","expected":{"status":404,"media":"application/json","json":{"type":"string","message":"string"},"errorType":"not_found"}}
+  ]
+}

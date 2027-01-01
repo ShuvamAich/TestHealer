@@ -1,0 +1,5 @@
+{
+  "payment-return.get": [
+    {"path":"/api/payment-return","title":"GET without payment return parameters","expected":{"status":307,"media":"","location":"/cart"}}
+  ]
+}

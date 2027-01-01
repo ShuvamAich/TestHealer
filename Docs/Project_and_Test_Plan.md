@@ -354,6 +354,24 @@ evidence. - Upload artifacts. - Clean up the environment.
 -   Test results are available to downstream AI workflows.
 -   Environment failures can be distinguished from application failures.
 
+### Free hosting and CI
+
+- **Automated testing.** Use GitHub Actions to start Medusa, the Next.js
+  storefront, and PostgreSQL for each test run. Apply migrations and seed
+  test data before running Playwright. Keep the runs and evidence storage
+  within the private repository owner's included usage. [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+- **Optional shared demo.** Use one Oracle Cloud Always Free Ampere A1 VM
+  to run the storefront, Medusa API and Admin, and PostgreSQL with Docker
+  Compose. The free allocation is up to 2 OCPUs and 12 GB RAM. Verify
+  capacity and current limits before provisioning. Oracle may reclaim idle
+  instances. [Oracle Always Free resources](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
+- **Optional storefront hosting.** Vercel Hobby can host the Next.js
+  storefront for personal or non-commercial use. Medusa and PostgreSQL
+  still need a separate host. [Vercel Hobby plan](https://vercel.com/docs/plans/hobby)
+- **Backend sizing.** Prefer the VM for the hosted demo. Render's free web
+  service has 512 MB RAM and spins down after 15 minutes of inactivity.
+  Medusa recommends at least 2 GB RAM for self-hosting. [Render pricing](https://render.com/pricing) · [Render free tier](https://render.com/docs/free) · [Medusa deployment guide](https://docs.medusajs.com/learn/deployment/general)
+
 ## Phase 4 --- Codebase indexing and retrieval system
 
 **Objective:** Give AI agents reliable access to relevant application

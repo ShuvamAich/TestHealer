@@ -1,0 +1,21 @@
+/.local/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Dependencies, build output, and test artifacts
+node_modules/
+.medusa/
+.next/
+.turbo/
+.venv/
+__pycache__/
+.pytest_cache/
+coverage/
+playwright-report/
+test-results/
+*.log
